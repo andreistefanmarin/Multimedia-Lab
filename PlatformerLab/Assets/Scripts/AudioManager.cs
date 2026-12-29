@@ -23,9 +23,17 @@ public class AudioManager : MonoBehaviour
         sfxSource = GetComponent<AudioSource>();
     }
 
+    void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
+        }
+    }
+
     public void PlaySfx(AudioClip clip)
     {
-        if (clip == null) return;
+        if (clip == null || sfxSource == null) return;
 
         sfxSource.pitch = 1f + Random.Range(-pitchVariation, pitchVariation);
         sfxSource.PlayOneShot(clip);
